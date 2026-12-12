@@ -1,0 +1,121 @@
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/lexend-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/lexend-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-display: swap;
+}
+
+:root {
+  --creme: #FBF6EC;      /* fond */
+  --blanc: #FFFFFF;
+  --brique: #7A1F1F;     /* bandeau : blanc dessus 11,0 */
+  --brique-pale: #F6E3DF;/* survol : noir dessus 17,4 */
+  --timbre: #FFF3B8;     /* fond du code postal : noir dessus 19,2 */
+  --encre: #000000;      /* tout le texte est noir */
+  --trait: #D8CDB8;
+  --focus: #1F5FA8;
+  --ayneha: #0E1A30;     /* bleu AYNEHA */
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "Lexend", system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: var(--encre); background: var(--creme); }
+a { color: var(--brique); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Bandeau : nom, recherche, liens */
+.bandeau { background: var(--brique); color: var(--blanc); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 1.25rem; padding: 0.5rem 1.25rem; }
+.bandeau a { color: var(--blanc); }
+.marque { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.marque span { font-weight: 400; }
+.liens { display: flex; gap: 1.25rem; }
+.recherche-zone { flex: 1 1 22rem; max-width: 36rem; }
+#q { width: 100%; font: inherit; padding: 0.45rem 0.8rem; border: 2px solid var(--blanc); border-radius: 4px; background: var(--blanc); color: var(--encre); }
+#q::placeholder { color: #000000; opacity: 1; }
+.aide-recherche { color: var(--blanc); font-size: 0.82rem; margin: 0.2rem 0 0; line-height: 1.3; }
+
+.avertissement { margin: 0; background: var(--timbre); border-bottom: 2px solid var(--encre); text-align: center; font-weight: 700; font-size: 0.92rem; padding: 0.25rem 1rem; }
+
+main { max-width: 76rem; margin: 0 auto; padding: 0.25rem 1.25rem 1rem; }
+main:focus { outline: none; }
+h1 { font-size: 1.55rem; line-height: 1.2; margin: 0.5rem 0 0.1rem; }
+h2 { font-size: 1.15rem; margin: 1rem 0 0.35rem; }
+.tete { margin-bottom: 0.6rem; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 0.1rem 1.25rem; margin: 0; }
+.ariane { font-size: 0.92rem; margin-top: 0.5rem; }
+.ariane .sep { margin: 0 0.35rem; }
+.aide { font-size: 0.92rem; margin: 0.3rem 0 0; }
+
+/* Cadres */
+.grille { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.grille.dense { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.35rem; }
+.dense .cadre { padding: 0.3rem 0.55rem; gap: 0.15rem; }
+.dense .cadre .titre { font-size: 0.92rem; }
+.grille.serree { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.35rem; }
+.cadre { display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; height: 100%; background: var(--blanc); border: 2px solid var(--trait); border-radius: 4px; padding: 0.5rem 0.75rem; text-decoration: none; color: var(--encre); }
+a.cadre:hover { border-color: var(--brique); background: var(--brique-pale); }
+.cadre .titre { font-weight: 700; line-height: 1.25; }
+.cadre .bas { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.88rem; }
+.cadre.bamako { border-color: var(--brique); }
+.serree .cadre { padding: 0.35rem 0.6rem; flex-direction: row; align-items: center; }
+.serree .cadre .titre { font-weight: 400; }
+.cadre.ici { border-color: var(--brique); background: var(--brique-pale); }
+.cadre.ici .titre { font-weight: 700; }
+
+/* Le code postal comme un timbre */
+.timbre { display: inline-block; background: var(--timbre); color: var(--encre); border: 2px dashed var(--encre); border-radius: 3px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; padding: 0 0.4rem; white-space: nowrap; }
+.timbre.vide { background: var(--blanc); font-weight: 400; letter-spacing: 0; }
+.grand-timbre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0.4rem 0 0.75rem; }
+.grand-timbre .timbre { font-size: 2.6rem; padding: 0.1rem 1rem; border-width: 3px; }
+.copier { font: inherit; font-weight: 700; background: var(--brique); color: var(--blanc); border: 2px solid var(--brique); border-radius: 4px; padding: 0.45rem 1rem; cursor: pointer; transition: background-color 5s linear; }
+.copier.copie { background: #10263F; transition: none; }  /* bleu nuit tout de suite, retour au rouge brique en 5 s ; texte blanc : 15,6 puis 11,0 */
+
+.a-savoir { background: var(--timbre); border: 2px solid var(--encre); border-radius: 4px; padding: 0.4rem 0.9rem; margin: 0 0 0.75rem; max-width: 52rem; }
+.a-savoir ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+
+/* Résultats de recherche */
+.liste { list-style: none; padding: 0; margin: 0; background: var(--blanc); border: 1px solid var(--trait); border-radius: 4px; }
+.liste li + li { border-top: 1px solid var(--trait); }
+.liste a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.4rem 0.9rem; text-decoration: none; color: var(--encre); }
+.liste a:hover { background: var(--brique-pale); }
+.liste .nom { font-weight: 700; }
+.liste .chemin { display: block; font-weight: 400; font-size: 0.88rem; }
+.resultat-titre { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+.texte p, .texte li { max-width: 44rem; }
+.texte table { border-collapse: collapse; background: var(--blanc); width: 100%; margin: 0.5rem 0 1rem; }
+.texte th, .texte td { border: 1px solid var(--trait); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
+
+.pied { border-top: 1px solid var(--trait); font-size: 0.88rem; padding: 0.5rem 1.25rem; text-align: center; }
+.pied p { margin: 0.1rem 0; }
+.pied p:empty { display: none; }
+.pied .ayneha { color: var(--ayneha); font-weight: 700; }
+
+@media (max-width: 40rem) {
+  .grille, .grille.dense { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.35rem; }
+.dense .cadre { padding: 0.3rem 0.55rem; gap: 0.15rem; }
+.dense .cadre .titre { font-size: 0.92rem; }
+.grille.serree { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+  .cadre { padding: 0.4rem 0.5rem; }
+  .cadre .bas { font-size: 0.8rem; flex-wrap: wrap; }
+  .aide-recherche { display: none; }
+  .grand-timbre .timbre { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* grands cercles : nom et code sur une seule ligne, sans le nombre de localités */
+.dense .cadre { flex-direction: row; align-items: center; justify-content: space-between; }
+.dense .cadre .bas > span:last-child { display: none; }
+.dense .cadre { gap: 0.4rem; }
+.dense .cadre .titre { min-width: 0; overflow-wrap: anywhere; }
+.dense .timbre { font-size: 0.82rem; padding: 0 0.3rem; }
+.grille.dense { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
+.dense .cadre { padding: 0.22rem 0.5rem; }
+.dense .cadre .titre { font-size: 0.86rem; overflow-wrap: break-word; }
+.grille.dense { grid-template-columns: repeat(auto-fill, minmax(13.2rem, 1fr)); }
+
+.avertissement a { color: var(--encre); }
