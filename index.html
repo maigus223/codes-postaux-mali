@@ -3,40 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Codes postaux du Mali</title>
-<meta name="description" content="Le code postal de chaque village, fraction et quartier du Mali, commune par commune, selon l'ancien découpage administratif. Fonctionne sans connexion.">
-<meta name="theme-color" content="#7A1F1F">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="style.css">
+<title>Ce site a déménagé - Beyrey - le Mali en données</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maigus223.github.io/beyrey-mali/">
+<script>
+  // Renvoie vers la même page dans le nouveau site : #/l/... devient #/cp/l/...
+  var h = location.hash.replace(/^#\/?/, "");
+  location.replace("https://maigus223.github.io/beyrey-mali/#/cp/" + h);
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#FAF7F0;color:#000;max-width:36rem;margin:3rem auto;padding:0 1rem;line-height:1.5}a{color:#33291F;font-weight:700}</style>
 </head>
 <body>
-<header class="bandeau">
-  <a class="marque" href="#/">Codes postaux <span>du Mali</span></a>
-  <div class="recherche-zone">
-    <label for="q" class="cache">Rechercher</label>
-    <input id="q" type="search" autocomplete="off" spellcheck="false"
-           placeholder="Nom d'un village, d'une commune ou un code postal" aria-describedby="q-aide">
-    <p id="q-aide" class="aide-recherche">Les accents et les tirets ne comptent pas : « segou » trouve « Ségou ».</p>
-  </div>
-  <nav class="liens">
-    <a href="#/source">Source</a>
-    <a href="#/telecharger">Télécharger</a>
-  </nav>
-</header>
-<p class="avertissement">Répartition selon l'ancien découpage (avant 2023). Code administratif des lois de 2023 : <a href="https://maigus223.github.io/decoupage-administratif-mali-2023/">Découpage administratif du Mali 2023</a></p>
-
-<main id="vue" tabindex="-1">
-  <p>Chargement des données…</p>
-</main>
-
-<footer class="pied">
-  <p>Réalisé par Mahamadou Issiaka MAIGA (MAIGUS) - <a class="ayneha" href="https://ayneha.org">ayneha.org</a></p>
-  <p id="etat-hors-ligne"></p>
-</footer>
-
-<script src="data/codes-postaux-mali.js"></script>
-<script src="app.js"></script>
+<h1>Ce site a déménagé</h1>
+<p>Il fait maintenant partie de <a href="https://maigus223.github.io/beyrey-mali/#/cp/">Beyrey - le Mali en données</a>, avec le découpage administratif, la population et les codes postaux au même endroit.</p>
+<p>Si la page ne s'ouvre pas toute seule, cliquez sur le lien ci-dessus.</p>
 </body>
 </html>
